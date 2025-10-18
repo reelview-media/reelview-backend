@@ -3,9 +3,9 @@ server:
 
 spring:
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/auth_db}
-    username: ${DATABASE_USERNAME:auth_user}
-    password: ${DATABASE_PASSWORD:Qmzp1?-0}
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -26,25 +26,17 @@ spring:
               - openid
               - profile
               - email
-        provider:
-          google:
-            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
-            token-uri: https://oauth2.googleapis.com/token
-            user-info-uri: https://openidconnect.googleapis.com/v1/userinfo
-            user-name-attribute: sub
 
-# JWT
 app:
   jwt:
     secret: ${JWT_SECRET}
-    expiration: ${JWT_EXPIRATION:3600000} # 1 hour
+    expiration: ${JWT_EXPIRATION:3600000}
     refresh:
       expiration: ${JWT_REFRESH_EXPIRATION:36000000}
 
   frontend:
     oauth2-success-redirect: ${FRONTEND_OAUTH_REDIRECT:http://localhost:3000/auth/success}
 
-# Twilio
 twilio:
   account_sid: ${TWILIO_ACCOUNT_SID}
   auth_token: ${TWILIO_AUTH_TOKEN}
