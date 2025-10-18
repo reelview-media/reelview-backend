@@ -1,16 +1,16 @@
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/auth_db
-    username: auth_user
-    password: Qmzp1?-0
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/auth_db}
+    username: ${DATABASE_USERNAME:auth_user}
+    password: ${DATABASE_PASSWORD:Qmzp1?-0}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: ${HIBERNATE_DDL_AUTO:update}
+    show-sql: ${SHOW_SQL:true}
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
@@ -20,8 +20,8 @@ spring:
       client:
         registration:
           google:
-            client-id: 145030867793-t9kfabroc77k4vl757fem8i4jvn24gho.apps.googleusercontent.com
-            client-secret: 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
+            client-id: ${GOOGLE_CLIENT_ID:}
+            client-secret: ${GOOGLE_CLIENT_SECRET:}
             scope:
               - openid
               - profile
@@ -36,16 +36,16 @@ spring:
 # JWT
 app:
   jwt:
-    secret: b7f9e93c5f2a4e1c87d24f5a9e61f8b47a0c9d3a6e5b2f4c8a7d9e6b3c4f1a2e
-    expiration: 3600000 # 1 hour
+    secret: ${JWT_SECRET:}
+    expiration: ${JWT_EXPIRATION:3600000} # 1 hour
     refresh:
-      expiration: 36000000
+      expiration: ${JWT_REFRESH_EXPIRATION:36000000}
 
   frontend:
-    oauth2-success-redirect: http://localhost:3000/auth/success
+    oauth2-success-redirect: ${FRONTEND_OAUTH_REDIRECT:http://localhost:3000/auth/success}
 
 # Twilio
 twilio:
-  account_sid: ACfb13a46b1b497f71465ba1e4b0e499f3
-  auth_token: b58fa4333a2dcc61c0322bec46934b78
-  verify_service_sid: VAa7db1509f29bfd9512731ad7ff059d41
+  account_sid: ${TWILIO_ACCOUNT_SID:}
+  auth_token: ${TWILIO_AUTH_TOKEN:}
+  verify_service_sid: ${TWILIO_VERIFY_SERVICE_SID:}
